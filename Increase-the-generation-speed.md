@@ -19,7 +19,7 @@ generation:
     chunks-per-step: 200
     chunk-skips-per-step: 1000
     mspt-pause-threshold: 500
-    max-pending-chunks: 100
+    max-pending-chunks: 400
     max-loaded-chunks: 1000
 ```
 
@@ -32,6 +32,6 @@ generation:
     chunks-per-step: 200        # >> the greater the better (increases cpu usage drastically)
     chunk-skips-per-step: 1000  # >> the greater the better (no impact on spigot)
     mspt-pause-threshold: 500   # >> the greater the better (the watchdog might kill your server)
-    max-pending-chunks: 100     # >> the greater the better (shouldn't be bigger than the chunks-per-step)
+    max-pending-chunks: 400     # >> the greater the better (shouldn't be bigger than the chunks-per-step)
     max-loaded-chunks: 1000     # >> the greater the better (increases ram usage)
 ```
