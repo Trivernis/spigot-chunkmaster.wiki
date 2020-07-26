@@ -8,19 +8,17 @@ On spigot you can't expect the plugin to have much performance for two reasons:
 
 For that reason its recommended ot use [papermc](https://papermc.io) which doesn't have those two flaws.
 
-The maximum expected speed one can reach is about 40 chunks/second.
+The maximum expected speed one can reach is about 40 to 60 chunks/second but IT DEPENDS ON THE HARDWARE YOU'RE USING!
 
 The settings that resulted in the greatest speed so far are:
 
 (incomplete plugin.yaml)
 ```yaml
 generation:
-    period: 1
-    chunks-per-step: 200
-    chunk-skips-per-step: 1000
-    mspt-pause-threshold: 500
-    max-pending-chunks: 400
-    max-loaded-chunks: 1000
+    unloading-period: 40
+    mspt-pause-threshold: 5000
+    max-pending-chunks: 2000
+    max-loaded-chunks: 4000
 ```
 
 You can try to tweak those settings for your own system with the following rules:
@@ -28,10 +26,8 @@ You can try to tweak those settings for your own system with the following rules
 (incomplete plugin.yaml)
 ```yaml
 generation:
-    period: 1                   # << the smaller the better (must be at least 1)
-    chunks-per-step: 200        # >> the greater the better (increases cpu usage drastically)
-    chunk-skips-per-step: 1000  # >> the greater the better (no impact on spigot)
     mspt-pause-threshold: 500   # >> the greater the better (the watchdog might kill your server)
-    max-pending-chunks: 400     # >> the greater the better (shouldn't be bigger than the chunks-per-step)
+    max-pending-chunks: 400     # >> the greater the better (this could crash your server)
     max-loaded-chunks: 1000     # >> the greater the better (increases ram usage)
+    unloading-period: 50        # <> try to keep this in balance with the loaded chunks
 ```
